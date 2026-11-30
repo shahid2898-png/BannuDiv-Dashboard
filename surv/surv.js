@@ -471,8 +471,9 @@ function pSites0(k){if(k==="Z"&&!GEO.hf.some(h=>h[2]==="Z"))return card("Zero-re
  const fq=(f)=>k!=="A"?null:"Weekly "+f.filter(x=>x[7]==="W").length+" \u00b7 Fortnightly "+f.filter(x=>x[7]==="F").length+" \u00b7 Monthly "+f.filter(x=>x[7]==="M").length;
  let h=`<div class="svkg">${kpi(TC(nm)+" sites",hf.length,"n",null,null,null,fq(hf)||"in the selected area")}${se.map(s=>{const q=hf.filter(x=>x[3]===s);return kpi(sn[s],q.length,"n",null,null,null,fq(q)||"sites")}).join("")}</div>`;
  const ds=D.map((n,i)=>i).filter(i=>S.d<0||i===S.d);
- h+=card("Sites by district and sector","",tbl(["District"].concat(se.map(s=>sn[s]),["Total"]),ds.map(d=>{const q=hf.filter(x=>U[x[0]][0]===d);return[TC(D[d])].concat(se.map(s=>q.filter(x=>x[3]===s).length),[q.length])}).concat([["Total"].concat(se.map(s=>ct(x=>x[3]===s)),[hf.length])]),"sc"));
- h+=card("List of "+nm+" sites",hf.length+" sites.",tbl(["#","District","Tehsil","UC","Site","Sector"],hf.slice().sort((a,b)=>U[a[0]][0]-U[b[0]][0]||(U[a[0]][1]<U[b[0]][1]?-1:1)||(a[1]<b[1]?-1:1)).map((x,i)=>[i+1,TC(D[U[x[0]][0]]),TC(U[x[0]][1]),TC(U[x[0]][2]),x[1],sn[x[3]]||x[3]]),"sc svcl"));
+ const FQ=k==="A"?[["W","Weekly"],["F","Fortnightly"],["M","Monthly"]]:[],fqc=q=>FQ.map(f=>q.filter(x=>x[7]===f[0]).length);
+ h+=card("Sites by district and sector","",tbl(["District"].concat(se.map(s=>sn[s]),["Total"],FQ.map(f=>f[1])),ds.map(d=>{const q=hf.filter(x=>U[x[0]][0]===d);return[TC(D[d])].concat(se.map(s=>q.filter(x=>x[3]===s).length),[q.length],fqc(q))}).concat([["Total"].concat(se.map(s=>ct(x=>x[3]===s)),[hf.length],fqc(hf))]),"sc"));
+ h+=card("List of "+nm+" sites",hf.length+" sites.",tbl(["#","District","Tehsil","UC","Site","Sector"].concat(FQ.length?["Frequency"]:[]),hf.slice().sort((a,b)=>U[a[0]][0]-U[b[0]][0]||(U[a[0]][1]<U[b[0]][1]?-1:1)||(a[1]<b[1]?-1:1)).map((x,i)=>[i+1,TC(D[U[x[0]][0]]),TC(U[x[0]][1]),TC(U[x[0]][2]),x[1],sn[x[3]]||x[3]].concat(FQ.length?[({W:"Weekly",F:"Fortnightly",M:"Monthly"})[x[7]]||""]:[])),"sc svcl"));
  return h}
 function pMapT(m){S.mm=m;return pMap().replace(/<div class="svmt">[\s\S]*?<\/div>/,"")}
 
